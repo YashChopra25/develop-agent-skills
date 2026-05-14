@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Skillforge — Build Your Own AI Agent, No Code Required",
+  title: "Skillforge — Every AI skill in one place",
   description:
-    "Combine skills like research, automation, and communication to create powerful AI workflows. Drag, drop, and ship your own agent in minutes.",
+    "Install public skills, share private skills inside your team or keep them personal, and build custom skills for your workflow — no code required.",
 };
 
 export default function RootLayout({
