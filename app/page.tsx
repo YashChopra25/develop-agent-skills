@@ -1,12 +1,21 @@
 import type { ReactNode } from "react";
+import Demo from "./_components/demo";
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://skillforge.app";
+const SITE_NAME = "Skillforge";
+const DESCRIPTION =
+  "Install public skills, share private skills inside your team or keep them personal, and build custom skills for your workflow — no code required.";
 
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col bg-surface text-foreground">
+      <JsonLd />
       <Nav />
       <main className="flex flex-1 flex-col">
         <Hero />
         <Pillars />
+        <Demo />
         <Builder />
         <PublicLibrary />
         <UseCases />
@@ -15,6 +24,68 @@ export default function Home() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+function JsonLd() {
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon`,
+        sameAs: [
+          "https://twitter.com/skillforge",
+          "https://github.com/skillforge",
+          "https://www.linkedin.com/company/skillforge",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        description: DESCRIPTION,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/#software`,
+        name: SITE_NAME,
+        operatingSystem: "Web",
+        applicationCategory: "BusinessApplication",
+        description: DESCRIPTION,
+        url: SITE_URL,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+        },
+        featureList: [
+          "Public AI skill library",
+          "Private team-shared skills",
+          "Personal private skills",
+          "No-code drag-and-drop skill builder",
+          "Skill templates",
+          "Versioned skills",
+        ],
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
+      }}
+    />
   );
 }
 
@@ -53,7 +124,7 @@ function Nav() {
 
 function LogoMark() {
   return (
-    <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 text-white shadow-sm">
+    <span className="grid h-8 w-8 place-items-center rounded-xl bg-linear-to-br from-violet-500 via-fuchsia-500 to-cyan-400 text-white shadow-sm">
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 3l2.5 5 5.5 1-4 4 1 5.5L12 16l-5 2.5 1-5.5-4-4 5.5-1z" />
       </svg>
@@ -80,7 +151,7 @@ function Hero() {
           </span>
           <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             Public, private, and your own —{" "}
-            <span className="bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-violet-600 via-fuchsia-500 to-cyan-500 bg-clip-text text-transparent">
               every AI skill
             </span>{" "}
             in one place.
@@ -130,7 +201,7 @@ function SkillShowcase() {
   // Static visual: stacked skill cards, one from each tier, on a soft canvas.
   return (
     <div className="relative">
-      <div className="absolute inset-0 -z-10 translate-y-6 rounded-[2rem] bg-gradient-to-br from-violet-200/60 via-pink-200/40 to-cyan-200/50 blur-2xl" />
+      <div className="absolute inset-0 -z-10 translate-y-6 rounded-4xl bg-linear-to-br from-violet-200/60 via-pink-200/40 to-cyan-200/50 blur-2xl" />
       <div className="rounded-[1.75rem] border border-border-soft bg-white/80 p-5 shadow-xl shadow-violet-500/10 backdrop-blur dark:bg-white/5">
         <div className="flex items-center justify-between border-b border-border-soft pb-3">
           <div className="flex items-center gap-1.5">
@@ -238,7 +309,7 @@ function SkillRow({
   };
   return (
     <div className="flex items-center gap-3 rounded-xl border border-border-soft bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-sm dark:bg-white/5">
-      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gradient-to-br ${tones[tone]} text-white`}>
+      <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-linear-to-br ${tones[tone]} text-white`}>
         {icon}
       </span>
       <div className="min-w-0 flex-1">
@@ -338,7 +409,7 @@ function PillarCard({
   return (
     <article className="relative flex flex-col rounded-2xl border border-border-soft bg-surface p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-violet-500/10">
       <div className="flex items-center justify-between">
-        <span className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${t.grad} text-white shadow-sm`}>
+        <span className={`grid h-11 w-11 place-items-center rounded-xl bg-linear-to-br ${t.grad} text-white shadow-sm`}>
           {icon}
         </span>
         <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ring-1 ${t.soft} ${t.ring}`}>
@@ -415,7 +486,7 @@ function BuilderCanvas() {
         </span>
       </div>
 
-      <div className="relative h-[340px] w-full">
+      <div className="relative h-85 w-full">
         <svg
           className="absolute inset-0 h-full w-full"
           viewBox="0 0 400 340"
@@ -433,8 +504,8 @@ function BuilderCanvas() {
         </svg>
 
         <CanvasNode className="left-2 top-8" tone="violet" icon={<TriggerIcon />} title="Input" sub="Lead email" />
-        <CanvasNode className="left-[40%] top-[140px]" tone="pink" icon={<SearchIcon />} title="Enrich" sub="Find company" />
-        <CanvasNode className="right-2 top-[240px]" tone="cyan" icon={<DatabaseIcon />} title="Write to CRM" sub="HubSpot" />
+        <CanvasNode className="left-[40%] top-35" tone="pink" icon={<SearchIcon />} title="Enrich" sub="Find company" />
+        <CanvasNode className="right-2 top-60" tone="cyan" icon={<DatabaseIcon />} title="Write to CRM" sub="HubSpot" />
       </div>
 
       <div className="flex items-center justify-between border-t border-border-soft pt-3 text-xs">
@@ -469,7 +540,7 @@ function CanvasNode({
       className={`absolute w-44 rounded-2xl border border-border-soft bg-white p-3 shadow-md shadow-black/4 dark:bg-white/10 ${className ?? ""}`}
     >
       <div className="flex items-center gap-2">
-        <span className={`grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br ${tones[tone]} text-white`}>
+        <span className={`grid h-8 w-8 place-items-center rounded-lg bg-linear-to-br ${tones[tone]} text-white`}>
           {icon}
         </span>
         <div className="min-w-0">
@@ -568,7 +639,7 @@ function SkillCard({
   return (
     <div className="group rounded-2xl border border-border-soft bg-surface p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-violet-500/10">
       <div className="flex items-center justify-between">
-        <span className={`grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br ${tones[tone]} text-white shadow-sm`}>
+        <span className={`grid h-11 w-11 place-items-center rounded-xl bg-linear-to-br ${tones[tone]} text-white shadow-sm`}>
           {icon}
         </span>
         <span className="rounded-full bg-violet-100 px-2.5 py-1 text-[10px] font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-200">
@@ -721,11 +792,11 @@ function TemplateCard({
   tone: "violet" | "pink" | "amber" | "emerald" | "cyan";
 }) {
   const bars: Record<"violet" | "pink" | "amber" | "emerald" | "cyan", string> = {
-    violet: "bg-gradient-to-r from-violet-500 to-fuchsia-500",
-    pink: "bg-gradient-to-r from-pink-500 to-rose-500",
-    amber: "bg-gradient-to-r from-amber-400 to-orange-500",
-    emerald: "bg-gradient-to-r from-emerald-500 to-teal-500",
-    cyan: "bg-gradient-to-r from-cyan-500 to-sky-500",
+    violet: "bg-linear-to-r from-violet-500 to-fuchsia-500",
+    pink: "bg-linear-to-r from-pink-500 to-rose-500",
+    amber: "bg-linear-to-r from-amber-400 to-orange-500",
+    emerald: "bg-linear-to-r from-emerald-500 to-teal-500",
+    cyan: "bg-linear-to-r from-cyan-500 to-sky-500",
   };
   return (
     <a
@@ -752,7 +823,7 @@ function TemplateCard({
 function FinalCTA() {
   return (
     <section id="cta" className="px-6 py-24">
-      <div className="mx-auto max-w-4xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-500 p-10 text-center text-white shadow-xl shadow-violet-500/30 sm:p-14">
+      <div className="mx-auto max-w-4xl overflow-hidden rounded-4xl bg-linear-to-br from-violet-600 via-fuchsia-500 to-cyan-500 p-10 text-center text-white shadow-xl shadow-violet-500/30 sm:p-14">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Public, private, or your own — pick a skill to start.
         </h2>
